@@ -102,3 +102,14 @@ driver = webdriver.Chrome(executable_path=chrome_driver_path)
 
 ChromeDriver를 초기화하는 것은 간단하지만 환경에 따라 다를 수 있으므로, 현재 설정이 작동하지 않는 경우 환경에 맞게 수정하세요.
 
+
+---
+
+## Current status (2026-11)
+
+- **Selenium 4.** `webdriver.Chrome(options=..., executable_path=...)` no longer exists in Selenium 4 (it raises `TypeError: __init__() got an unexpected keyword argument 'executable_path'`). The notebook now calls `create_driver()`, which passes the driver path to `selenium.webdriver.chrome.service.Service` and picks it from `CHROMEDRIVER_PATH`, the system `chromedriver`, or `webdriver-manager` in that order (Selenium Manager as the last resort).
+- **Requirements.** `pip install -r requirements.txt` (selenium 4, webdriver-manager, user_agent, pandas, tqdm, openpyxl).
+- **Live check, 2026-11-27 — still works.**
+  - Headlines: `https://news.naver.com/main/main.naver?mode=LSD&mid=shm&sid1=102` served 46 `sa_text_title` nodes (each with `sa_text_strong` and an article href) and the `_CONTENT_LIST_LOAD_MORE_BUTTON`, so the selectors of the first code cell still match today's HTML.
+  - Comments: `https://n.news.naver.com/article/comment/081/0003445991` renders 16 `.u_cbox_contents`, 20 `.u_cbox_date` and 1 `.u_cbox_btn_more` node. Comments are rendered by JavaScript, which is why this crawler needs Selenium.
+- The committed `편입 기사 모음 - 사회.xlsx` is the output of an earlier run; the notebook overwrites it when it is run again.
